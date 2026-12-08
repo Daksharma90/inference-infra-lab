@@ -27,3 +27,13 @@ Memory-bound kernels top out at the memory speed. Past that point, the only way 
 | Triton vs torch.softmax | about equal; Triton 1.35x faster at 16384 columns, torch 6% faster at 4096 |
 | fp16 vs fp32 | fp16 is 2.01x faster (bytes ratio 2x) |
 | Predicted vs measured | fused 0.555 vs 0.586 ms; naive 2.222 vs 2.234 ms |
+
+## Day 9 results: matrix multiplication
+| Experiment | Finding |
+| --- | --- |
+| cuBLAS fp16 4096^3 | 21.0 TFLOP/s |
+| Best Triton tile | 32x32x32 (2.03 TFLOP/s = 9.7% of cuBLAS) |
+| Tile intensity vs speed | 16x16, 32x32 about 50-60% of memory ceiling; 64x64 and larger collapse (<15%), cause under investigation (Day 10) |
+| Batching sweep, M=1 | 0.159 ms (predicted 0.139 ms), 211 GB/s |
+| Time flat until M about | 128, then grows (compute-bound); peak throughput gain 164x at M=256 |
+| fp16 vs fp32 | tensor cores 6.1x faster (22.1 vs 3.6 TFLOP/s) |

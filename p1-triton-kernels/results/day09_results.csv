@@ -1,0 +1,23 @@
+experiment,setting,ms,TFLOPs,GB_per_s,note
+A_tiles,cuBLAS (torch.matmul),6.5418,21.01,0.0,
+A_tiles,triton 16x16x16,121.3297,1.13,0.0,tile intensity 8.0
+A_tiles,triton 32x32x32,67.8423,2.03,0.0,tile intensity 16.0
+A_tiles,triton 64x64x32,132.1271,1.04,0.0,tile intensity 32.0
+A_tiles,triton 64x128x32,1503.474,0.09,0.0,tile intensity 42.7
+A_tiles,triton 128x64x32,1521.7579,0.09,0.0,tile intensity 42.7
+A_tiles,triton 128x128x32,1672.0204,0.08,0.0,tile intensity 64.0
+B_batch,M=1,0.1588,0.21,211.4,intensity 1.0
+B_batch,M=2,0.1539,0.44,218.3,intensity 2.0
+B_batch,M=4,0.1547,0.87,217.3,intensity 4.0
+B_batch,M=8,0.1568,1.71,214.9,intensity 8.0
+B_batch,M=16,0.159,3.38,212.7,intensity 15.9
+B_batch,M=32,0.1444,7.43,235.9,intensity 31.5
+B_batch,M=64,0.1464,14.67,236.4,intensity 62.1
+B_batch,M=128,0.1568,27.4,227.4,intensity 120.5
+B_batch,M=256,0.248,34.63,152.2,intensity 227.6
+B_batch,M=512,0.5989,28.68,70.0,intensity 409.6
+B_batch,M=1024,1.1941,28.77,42.1,intensity 682.7
+B_batch,M=2048,2.669,25.75,25.1,intensity 1024.0
+B_batch,M=4096,6.2564,21.97,16.1,intensity 1365.3
+C_dtype,fp32 (CUDA cores),37.7962,3.64,0.0,
+C_dtype,fp16 (tensor cores),6.2165,22.11,0.0,
