@@ -37,3 +37,12 @@ Memory-bound kernels top out at the memory speed. Past that point, the only way 
 | Batching sweep, M=1 | 0.159 ms (predicted 0.139 ms), 211 GB/s |
 | Time flat until M about | 128, then grows (compute-bound); peak throughput gain 164x at M=256 |
 | fp16 vs fp32 | tensor cores 6.1x faster (22.1 vs 3.6 TFLOP/s) |
+
+## Day 11: kernel 2 (fused RMSNorm + residual) and profiling
+| Item | Finding |
+| --- | --- |
+| Nsight Compute on Kaggle | Blocked (ERR_NVGPUCTRPERM). Real report pending on a rented sudo machine |
+| Fused RMSNorm+residual vs eager, hidden 4096 | 228.8 GB/s (95% of road) vs 41.3 GB/s (17%); 5.5x faster |
+| torch.compile, hidden 4096 | 235.7 GB/s (matches the hand-written kernel) |
+| Triton matmul SASS on T4 | HMMA = 0, FFMA = 512 (64x64x16) / 2048 (64x128x32), LDL/STL = 1221/1069 on the spill tile |
+| Why eager is slower | about 47 bytes/element moved vs 8 for the fused kernel |

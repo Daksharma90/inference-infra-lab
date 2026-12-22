@@ -1,0 +1,3 @@
+Triton matmul 64x64x16 w4          HMMA=0    IMMA=0   FFMA=512   HFMA2=0     LDG=2    STG=4   LDL=0    STL=0    -> NO tensor-core instructions
+Triton matmul 64x128x32 w4         HMMA=0    IMMA=0   FFMA=2048  HFMA2=0     LDG=6    STG=8   LDL=1221 STL=1069 -> NO tensor-core instructions | SPILLS (LDL/STL present)
+Triton fused RMSNorm (hidden 4096) HMMA=0    IMMA=0   FFMA=16    HFMA2=0     LDG=6    STG=4   LDL=0    STL=0    -> NO tensor-core instructions
